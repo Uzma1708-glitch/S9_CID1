@@ -1,0 +1,140 @@
+/* ---------- GLOBAL RESET ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* ---------- BODY ---------- */
+body {
+  background: linear-gradient(135deg, #0f172a, #020617);
+  color: #e5e7eb;
+  min-height: 100vh;
+}
+
+/* ---------- NAVBAR ---------- */
+.navbar {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding: 18px;
+  background: rgba(2, 6, 23, 0.9);
+  position: sticky;
+  top: 0;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.6);
+  z-index: 10;
+}
+
+.navbar a {
+  color: #e5e7eb;
+  text-decoration: none;
+  font-weight: bold;
+  position: relative;
+}
+
+.navbar a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 0%;
+  height: 2px;
+  background: #22d3ee;
+  transition: 0.3s;
+}
+
+.navbar a:hover::after {
+  width: 100%;
+}
+
+/* ---------- PAGE CONTAINER ---------- */
+.page {
+  max-width: 900px;
+  margin: 50px auto;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  border-radius: 18px;
+  padding: 30px;
+  box-shadow: 0 0 30px rgba(0, 255, 255, 0.15);
+  animation: fadeIn 0.8s ease;
+}
+
+/* ---------- HEADINGS ---------- */
+h1, h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  background: linear-gradient(90deg, #22d3ee, #a78bfa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ---------- INPUT ---------- */
+input {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  width: 60%;
+  background: #020617;
+  color: white;
+  box-shadow: inset 0 0 8px rgba(0,255,255,0.3);
+}
+
+/* ---------- BUTTON ---------- */
+button {
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: none;
+  margin-left: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  color: #020617;
+  background: linear-gradient(135deg, #22d3ee, #a78bfa);
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px #22d3ee;
+}
+
+/* ---------- RESULT CARD ---------- */
+.result {
+  margin-top: 25px;
+  background: rgba(15, 23, 42, 0.7);
+  padding: 20px;
+  border-radius: 14px;
+  box-shadow: 0 0 20px rgba(0,255,255,0.15);
+  animation: fadeIn 0.6s ease;
+}
+
+/* ---------- TABLE ---------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+th {
+  background: linear-gradient(90deg, #22d3ee, #a78bfa);
+  color: #020617;
+  padding: 10px;
+}
+
+td {
+  padding: 10px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  text-align: center;
+}
+
+tr:hover {
+  background: rgba(34,211,238,0.1);
+}
+
+/* ---------- ANIMATION ---------- */
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(15px);}
+  to {opacity: 1; transform: translateY(0);}
+}
