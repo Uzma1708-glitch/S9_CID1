@@ -2,13 +2,13 @@ import { useState } from "react";
 import axios from "axios";
 
 export default function Population() {
-  const [city, setCity] = useState("");
+  const [country, setCountry] = useState("");
   const [population, setPopulation] = useState(null);
   const [loading, setLoading] = useState(false);
 
   async function getPopulation() {
-    if (!city) {
-      alert("Please enter a city name");
+    if (!country) {
+      alert("Please enter a country name");
       return;
     }
 
@@ -17,35 +17,17 @@ export default function Population() {
 
     try {
       const response = await axios.get(
-        "https://nominatim.openstreetmap.org/search",
-        {
-          params: {
-            city: city,
-            format: "json",
-            addressdetails: 1,
-            extratags: 1
-          }
-        }
+        `https://restcountries.com/v3.1/name/${country}`
       );
 
-      if (response.data.length === 0) {
-        alert("City not found");
+      if (!response.data || response.data.length === 0) {
+        alert("Country not found");
         setLoading(false);
         return;
       }
 
-      const place = response.data[0];
-
-      const pop =
-        place.extratags?.population ||
-        place.address?.population ||
-        null;
-
-      if (!pop) {
-        alert("Population data not available for this city");
-      } else {
-        setPopulation(pop);
-      }
+      const countryData = response.data[0];
+      setPopulation(countryData.population);
     } catch (error) {
       alert("Error fetching population data");
       console.error(error);
@@ -56,13 +38,13 @@ export default function Population() {
 
   return (
     <div style={{ padding: "20px" }}>
-      <h2>City Population Finder</h2>
+      <h2>Country Population Finder</h2>
 
       <input
         type="text"
-        placeholder="Enter city name (e.g. Guntur)"
-        value={city}
-        onChange={(e) => setCity(e.target.value)}
+        placeholder="Enter country name (e.g. India)"
+        value={country}
+        onChange={(e) => setCountry(e.target.value)}
         style={{ padding: "8px", width: "250px", marginRight: "10px" }}
       />
 
@@ -75,8 +57,10 @@ export default function Population() {
       {population && (
         <h3>
           Population of{" "}
-          <span style={{ color: "cyan" }}>{city}</span> is{" "}
-          <span style={{ color: "yellow" }}>{population}</span>
+          <span style={{ color: "cyan" }}>{country}</span> is{" "}
+          <span style={{ color: "yellow" }}>
+            {population.toLocaleString()}
+          </span>
         </h3>
       )}
     </div>
